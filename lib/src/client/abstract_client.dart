@@ -156,6 +156,20 @@ abstract class NiimbotAbstractClient extends EventEmitter {
       return;
     }
 
+    int headerIdx = -1;
+    for (int i = 0; i < data.length - 1; i++) {
+      if (data[i] == 0x55 && data[i + 1] == 0x55) {
+        headerIdx = i;
+        break;
+      }
+    }
+
+    if (headerIdx > 0) {
+      data = data.sublist(headerIdx);
+    } else if (headerIdx == -1 && data[0] != 0x55) {
+      return;
+    }
+
     // if (debug) {
     //   print('Processing raw packet: ${Utils.bytesToHex(data)}');
     // }

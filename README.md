@@ -14,7 +14,8 @@ A Flutter library for Bluetooth LE printing with NIIMBOT thermal printers. Featu
   - Lines and custom pixel data
 - 🖼️ **Print Preview** - Generate PNG previews before printing
 - 📏 **Flexible Layout** - Pixel-perfect positioning with alignment options
-- 🔄 **Multiple Printer Support** - B1, B21, D110, D11 and more
+- 🔄 **Multiple Printer Support** - B1, B3S, B21, D110, D11 and 85+ NIIMBOT models
+- ⚡ **iOS & Android Optimized** - Robust BLE packet handling with automatic pre-header byte stripping and high-speed write throughput
 
 ## 📦 Installation
 
@@ -22,7 +23,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  niim_blue_flutter: ^1.0.0
+  niim_blue_flutter: ^1.0.2
 ```
 
 Then run:

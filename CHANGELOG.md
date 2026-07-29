@@ -1,3 +1,10 @@
+## 1.0.2
+
+* Added full support for NIIMBOT B3S printer model mapping
+* Fixed BLE packet handling by stripping pre-header preamble bytes
+* Improved Bluetooth client notification stream listening (`onValueReceived`)
+* Optimized write throughput with `withoutResponse: true`
+
 ## 1.0.1
 
 * Improved package metadata with topics for better discoverability
