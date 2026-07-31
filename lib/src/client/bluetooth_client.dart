@@ -104,7 +104,7 @@ class NiimbotBluetoothClient extends NiimbotAbstractClient {
       if (debug) print('Notifications enabled');
 
       _notifySubscription =
-          _notifyCharacteristic!.lastValueStream.listen(_handleNotification);
+          _notifyCharacteristic!.onValueReceived.listen(_handleNotification);
       if (debug) print('Notification listener attached');
 
       _isConnected = true;
@@ -188,11 +188,7 @@ class NiimbotBluetoothClient extends NiimbotAbstractClient {
     }
 
     try {
-      if (_writeCharacteristic!.properties.write) {
-        await _writeCharacteristic!.write(data, withoutResponse: false);
-      } else {
-        await _writeCharacteristic!.write(data, withoutResponse: true);
-      }
+      await _writeCharacteristic!.write(data, withoutResponse: true);
 
       if (!force) {
         await Future.delayed(

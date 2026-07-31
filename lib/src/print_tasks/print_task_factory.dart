@@ -44,6 +44,7 @@ final Map<PrintTaskName, List<dynamic>> modelPrintTasks = {
     PrinterModel.m2H,
     PrinterModel.n1,
     PrinterModel.d101,
+    PrinterModel.b3s,
   ],
   PrintTaskName.d110mV4: [
     const ModelWithProtocol(PrinterModel.d110M, 4),
