@@ -518,8 +518,15 @@ class PrintPage {
     if (options.buffer == null) return;
 
     // Decode image
-    final image = img.decodeImage(options.buffer!);
+    var image = img.decodeImage(options.buffer!);
     if (image == null) return;
+
+    // Handle transparent background: composite over solid white background
+    if (image.hasAlpha) {
+      final whiteBg = img.Image(width: image.width, height: image.height);
+      img.fill(whiteBg, color: img.ColorRgb8(255, 255, 255));
+      image = img.compositeImage(whiteBg, image);
+    }
 
     // Convert to monochrome
     final grayscale = img.grayscale(image);
