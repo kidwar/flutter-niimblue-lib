@@ -31,7 +31,7 @@ The example app includes 6 demo buttons showcasing different features:
 
 ### Prerequisites
 
-- Flutter SDK >=3.0.0
+- Flutter SDK with Dart >=3.11.0
 - Physical Android/iOS device with Bluetooth LE
 - NIIMBOT printer (B1, B21, D110, D11, etc.)
 

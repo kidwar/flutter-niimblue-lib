@@ -11,7 +11,7 @@ topics:
   - label-printer
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.11.0 <4.0.0'
   flutter: ">=3.0.0"
 
 dependencies:
@@ -20,8 +20,7 @@ dependencies:
   flutter_blue_plus: ^1.36.8
   http: ^1.6.0
   image: ^4.7.1
-  qr: ^3.0.2
-  barcode: ^2.2.9
+  qr: ^4.0.0
   synchronized: ^3.4.0
   crypto: ^3.0.7
   

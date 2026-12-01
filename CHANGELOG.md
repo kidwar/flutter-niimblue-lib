@@ -1,3 +1,9 @@
+## Unreleased
+
+* Support `qr` 4.x: migrated QR generation to the new `QrCode`/`QrPayload` API and `QrErrorCorrectLevel` enum
+* Raised minimum Dart SDK to 3.11.0 (required by `qr` 4.x)
+* Removed unused `barcode` dependency (it pinned `qr` to 3.x; barcodes are rendered by the built-in encoder)
+
 ## 1.0.1
 
 * Improved package metadata with topics for better discoverability
