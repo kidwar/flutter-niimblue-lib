@@ -290,14 +290,14 @@ class PrintPage {
   /// Add QR code to the page
   void addQR(String text, QROptions options) {
     final eclMap = {
-      QRErrorCorrection.low: QrErrorCorrectLevel.L,
-      QRErrorCorrection.medium: QrErrorCorrectLevel.M,
-      QRErrorCorrection.quartile: QrErrorCorrectLevel.Q,
-      QRErrorCorrection.high: QrErrorCorrectLevel.H,
+      QRErrorCorrection.low: QrErrorCorrectLevel.low,
+      QRErrorCorrection.medium: QrErrorCorrectLevel.medium,
+      QRErrorCorrection.quartile: QrErrorCorrectLevel.quartile,
+      QRErrorCorrection.high: QrErrorCorrectLevel.high,
     };
 
-    final qrCode = QrCode.fromData(
-      data: text,
+    final qrCode = QrCode(
+      payload: QrPayload.fromString(text),
       errorCorrectLevel: eclMap[options.ecl]!,
     );
 

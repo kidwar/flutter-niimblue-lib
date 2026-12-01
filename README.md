@@ -25,6 +25,8 @@ dependencies:
   niim_blue_flutter: ^1.0.0
 ```
 
+Requires Dart SDK 3.11 or newer.
+
 Then run:
 
 ```bash
@@ -194,7 +196,7 @@ page.addQR('https://github.com', QROptions(
   height: 150,
   align: HAlignment.center,
   vAlign: VAlignment.middle,
-  ecl: QRErrorCorrectLevel.M, // L, M, Q, H
+  ecl: QRErrorCorrection.medium, // low, medium, quartile, high
   rotate: 90, // Optional: rotate 90 degrees
 ));
 ```
@@ -382,11 +384,11 @@ Extends `PrintElementOptions` with:
 
 #### QROptions
 Extends `PrintElementOptions` with:
-- `ecl: QRErrorCorrectLevel?` - Error correction level (default: M)
-  - `QRErrorCorrectLevel.L`: Low (~7% correction)
-  - `QRErrorCorrectLevel.M`: Medium (~15% correction)
-  - `QRErrorCorrectLevel.Q`: Quartile (~25% correction)
-  - `QRErrorCorrectLevel.H`: High (~30% correction)
+- `ecl: QRErrorCorrection` - Error correction level (default: `QRErrorCorrection.medium`)
+  - `QRErrorCorrection.low`: Low (~7% correction)
+  - `QRErrorCorrection.medium`: Medium (~15% correction)
+  - `QRErrorCorrection.quartile`: Quartile (~25% correction)
+  - `QRErrorCorrection.high`: High (~30% correction)
 
 #### BarcodeOptions
 Extends `PrintElementOptions` with:
